@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* PREMIUM DARK THEME - Pure Black Base */
+    --background: 0 0% 0%; /* #000000 */
+    --foreground: 0 0% 100%;
+    
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 100%;
+    
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 100%;
+    
+    /* Neon Blue & Amber Palette */
+    --primary: 191 100% 50%; /* #00D2FF */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 43 100% 50%; /* #FFB800 */
+    --secondary-foreground: 0 0% 0%;
+    
+    --muted: 240 5% 40%;
+    --muted-foreground: 240 5% 70%;
+    
+    --accent: 191 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+ 
+    --border: 0 0% 12%; /* Subtle border on black */
+    --input: 0 0% 12%;
+    --ring: 191 100% 50%;
+ 
+    --radius: 1.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white font-sans;
+  }
+  
+  /* Scrollbar override for dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* Glassmorphism utility */
+  /* Premium Deep Glassmorphism */
+  .glass {
+    @apply bg-white/[0.02] backdrop-blur-3xl border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  }
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-3xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .perspective-\[1000px\] {
+    perspective: 1000px;
+  }
+}
+
+/* Base global animations */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash {
+  animation: dash 1s ease-out forwards;
+}
+
+/* 3D Sphere Animations */
+@keyframes spin-sphere {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.02); }
+}
